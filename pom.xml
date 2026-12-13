@@ -23,7 +23,7 @@
   </scm>
   <properties>
     <quarkus.version>4.0.1</quarkus.version>
-    <sqlite-jdbc.version>3.49.1.0</sqlite-jdbc.version>
+    <sqlite-jdbc.version>3.55.0.0</sqlite-jdbc.version>
   </properties>
   <dependencyManagement>
     <dependencies>

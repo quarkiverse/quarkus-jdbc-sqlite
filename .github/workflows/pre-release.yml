@@ -1,16 +1,21 @@
-name: Quarkiverse Pre Release
+name: Quarkiverse Prepare Release
 
 on:
   pull_request:
+    types: [ closed ]
     paths:
       - '.github/project.yml'
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  pre-release:
-    name: Pre-Release
-    uses: quarkiverse/.github/.github/workflows/pre-release.yml@main
+  prepare-release:
+    name: Prepare Release
+    if: ${{ github.event.pull_request.merged == true}}
+    uses: quarkiverse/.github/.github/workflows/prepare-release.yml@main
     secrets: inherit
